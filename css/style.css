@@ -35,6 +35,7 @@
 
     --text: #e6ecf7;
     --muted: #94a3b8;
+    --heading: #ffffff;
 
     --grad: linear-gradient(120deg, #60a5fa 0%, #22d3ee 45%, #3b82f6 100%);
     --grad-red: linear-gradient(120deg, #f87171 0%, #ef4444 50%, #e31837 100%);
@@ -1818,14 +1819,14 @@ footer h3 {
 }
 
 /* ================== Reveal on scroll ================== */
-.reveal {
+.js .reveal {
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
     transition-delay: var(--d, 0s);
 }
 
-.reveal.in {
+.js .reveal.in {
     opacity: 1;
     transform: none;
 }
@@ -2135,6 +2136,7 @@ footer h3 {
    TEMA TERANG (LIGHT MODE)
    ========================================================================= */
 [data-theme="light"] {
+    --heading: #0f172a;
     --bg: #f4f7fd;
     --bg-2: #ffffff;
     --surface: #ffffff;
@@ -2406,4 +2408,606 @@ footer h3 {
 
 [data-theme="light"] .cursor-glow {
     background: radial-gradient(circle, rgba(59, 130, 246, 0.08), transparent 65%);
+}
+
+/* =========================================================================
+   AREA COVER
+   ========================================================================= */
+.area {
+    padding: 100px 0;
+}
+
+.area-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.area-map {
+    position: relative;
+    min-height: 420px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.area-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+[data-theme="dark"] .area-map iframe {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+.map-badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+.area-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.area-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.area-item {
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.35s var(--ease), border-color 0.35s;
+}
+
+.area-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.area-item > i {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #22d3ee);
+}
+
+.area-item strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    color: var(--heading);
+}
+
+.area-item small {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.area-status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.area-item.on .area-status {
+    color: #16a34a;
+    background: rgba(34, 197, 94, 0.14);
+}
+
+.area-item.soon .area-status {
+    color: #d97706;
+    background: rgba(245, 158, 11, 0.15);
+}
+
+.area-item.soon > i {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.area-check {
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px dashed rgba(59, 130, 246, 0.45);
+}
+
+.area-check label {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--heading);
+}
+
+.area-check-row {
+    display: flex;
+    gap: 10px;
+}
+
+.area-check input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px; /* cegah zoom otomatis di iPhone */
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.area-check input:focus {
+    border-color: var(--primary-2);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+.area-check small {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* =========================================================================
+   FAQ
+   ========================================================================= */
+.faq {
+    padding: 100px 0;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.faq-item[open] {
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--heading);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary i {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--primary-2);
+    transition: transform 0.4s var(--ease), background 0.3s, color 0.3s;
+}
+
+.faq-item[open] summary i {
+    transform: rotate(45deg);
+    background: var(--primary);
+    color: #fff;
+}
+
+.faq-item p {
+    padding: 0 22px 20px;
+    color: var(--muted);
+}
+
+.faq-item p a {
+    color: var(--primary-2);
+    font-weight: 600;
+}
+
+.faq-item p strong {
+    color: var(--heading);
+}
+
+[data-theme="light"] .area-item,
+[data-theme="light"] .area-check,
+[data-theme="light"] .faq-item,
+[data-theme="light"] .area-map {
+    box-shadow: var(--shadow-card);
+}
+
+/* =========================================================================
+   PENYEMPURNAAN TAMPILAN HP & TABLET
+   ========================================================================= */
+@media (max-width: 900px) {
+    .area-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .area-map {
+        min-height: 300px;
+    }
+
+    .faq-item summary {
+        text-align: left;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Jarak antar bagian lebih rapat */
+    .features,
+    .pricing,
+    .owner,
+    .area,
+    .faq {
+        padding: 60px 0;
+    }
+
+    .steps {
+        padding: 10px 0 60px;
+    }
+
+    .stats {
+        padding: 36px 0 10px;
+    }
+
+    .cta {
+        padding: 10px 0 70px;
+    }
+
+    footer {
+        padding: 56px 0 90px;
+    }
+
+    .section-header {
+        margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+        font-size: 1.85rem;
+    }
+
+    .section-header p {
+        font-size: 0.97rem;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 96px 0 50px;
+    }
+
+    .hero-container {
+        gap: 40px;
+    }
+
+    .badge-hero {
+        font-size: 0.78rem;
+        margin-bottom: 18px;
+    }
+
+    .hero-title {
+        font-size: 2.35rem;
+        margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.98rem;
+        margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .hero-buttons .btn {
+        flex: 1 1 0;
+        padding: 14px 10px;
+        font-size: 0.95rem;
+    }
+
+    .speed-card {
+        max-width: 100%;
+    }
+
+    .gauge {
+        max-width: 220px;
+    }
+
+    /* Statistik */
+    .stat-num {
+        font-size: 2rem;
+    }
+
+    .stat p {
+        font-size: 0.84rem;
+    }
+
+    /* Keunggulan: ikon di kiri, lebih ringkas */
+    .features-grid {
+        gap: 12px;
+    }
+
+    .feature-card {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        column-gap: 16px;
+        align-items: start;
+        padding: 20px;
+        text-align: left;
+    }
+
+    .feature-icon {
+        grid-row: span 2;
+        width: 52px;
+        height: 52px;
+        margin: 0;
+        border-radius: 15px;
+        font-size: 1.4rem;
+    }
+
+    .feature-card h3 {
+        font-size: 1.08rem;
+        margin-bottom: 4px;
+    }
+
+    .feature-card p {
+        font-size: 0.9rem;
+    }
+
+    /* Langkah pasang: kartu horizontal */
+    .steps-grid {
+        gap: 12px;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        column-gap: 16px;
+        align-items: center;
+        padding: 16px 18px;
+        text-align: left;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+
+    .step i {
+        grid-row: 1 / span 3;
+        grid-column: 1;
+        width: 60px;
+        height: 60px;
+        margin: 0;
+        font-size: 1.5rem;
+        box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.08);
+    }
+
+    .step-num {
+        grid-column: 2;
+        margin: 0;
+        font-size: 0.75rem;
+    }
+
+    .step h3 {
+        grid-column: 2;
+        font-size: 1.08rem;
+        margin: 0;
+    }
+
+    .step p {
+        grid-column: 2;
+        font-size: 0.9rem;
+    }
+
+    /* Paket */
+    .speed-value {
+        font-size: 4.2rem;
+    }
+
+    .card-price .amount {
+        font-size: 2.1rem;
+    }
+
+    .card-features li {
+        font-size: 0.94rem;
+        padding: 7px 0;
+    }
+
+    /* Area */
+    .area-map {
+        min-height: 260px;
+        border-radius: 20px;
+    }
+
+    .area-check {
+        padding: 18px;
+    }
+
+    .area-check .btn {
+        padding: 12px 18px;
+    }
+
+    /* Owner */
+    .owner-container {
+        gap: 30px;
+    }
+
+    .owner-orbit {
+        width: min(280px, 76vw);
+    }
+
+    .orbit-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+    }
+
+    .owner-name {
+        font-size: 2.4rem;
+    }
+
+    .owner-role {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .owner-quote {
+        padding: 22px 20px 20px 24px;
+        font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    .faq-item summary {
+        padding: 16px 18px;
+        font-size: 0.98rem;
+    }
+
+    .faq-item p {
+        padding: 0 18px 16px;
+        font-size: 0.93rem;
+    }
+
+    /* CTA */
+    .cta-box {
+        padding: 36px 22px;
+        border-radius: 24px;
+    }
+
+    .cta-box .btn {
+        width: 100%;
+    }
+
+    /* Footer: navigasi & layanan berdampingan */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+        margin-bottom: 30px;
+    }
+
+    .footer-brand,
+    .footer-contact {
+        grid-column: 1 / -1;
+    }
+
+    .footer-links li,
+    .footer-contact li {
+        margin-bottom: 10px;
+    }
+
+    /* Tombol melayang lebih kecil */
+    .float-wa {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+        font-size: 1.5rem;
+    }
+
+    .back-top {
+        right: 21px;
+        bottom: 80px;
+    }
+}
+
+/* Layar sangat kecil (HP lama / 360px ke bawah) */
+@media (max-width: 370px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+        flex: 1 1 100%;
+    }
+
+    .hero-owner strong {
+        font-size: 0.92rem;
+    }
+
+    .speed-stats {
+        gap: 6px;
+    }
+
+    .speed-stats div {
+        font-size: 0.7rem;
+    }
+
+    .owner-name {
+        font-size: 2rem;
+    }
+
+    .logo img {
+        height: 26px;
+    }
+}
+
+/* Tampilan cadangan selagi peta dimuat */
+.area-map::before {
+    content: 'Memuat peta Pulau Morotai…';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
 }

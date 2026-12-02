@@ -23,9 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('themeToggle').addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
-        localStorage.setItem('snet-theme', next);
+        try { localStorage.setItem('snet-theme', next); } catch (err) { /* penyimpanan diblokir */ }
     });
     const isLight = () => root.getAttribute('data-theme') === 'light';
+
+    /* ---------- Cek area via WhatsApp ---------- */
+    document.getElementById('areaCheck').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desa = document.getElementById('areaInput').value.trim();
+        if (!desa) return;
+        const msg = `Halo S.NET, apakah internet S.NET sudah tersedia di ${desa}, Pulau Morotai?`;
+        window.open(`https://wa.me/6282321451749?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
 
     /* ---------- Tahun di footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -83,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'features', 'pricing', 'owner', 'contact'].forEach((id) => {
+    ['home', 'features', 'pricing', 'area', 'owner', 'contact'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) sectionObserver.observe(el);
     });

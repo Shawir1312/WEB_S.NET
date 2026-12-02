@@ -4,35 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S.NET - Internet Cepat & Stabil</title>
-    <meta name="description" content="Layanan Internet S.NET dari PT Network Inovation Solutions memberikan koneksi super cepat, stabil, dan tanpa batas (Unlimited) untuk rumah dan desa Anda.">
-    <meta name="keywords" content="SNET, S.NET, provider internet, wifi murah, pasang wifi, internet unlimited, ISP Maluku Utara, Ternate, Desa Lusuo Morotai, internet desa 3T, PT Network Inovation Solutions, snet lusuo, snet manager, snet portal, aplikasi snet, snet morotai, wifi morotai, wifi lusuo, Mushawir Odegoa">
+    <title>S.NET - Pasang WiFi Internet Unlimited di Pulau Morotai | Desa Lusuo, Maluku Utara</title>
+    <meta name="description" content="S.NET (PT Network Inovation Solutions) - provider internet & WiFi unlimited tanpa FUP di Pulau Morotai, Maluku Utara. Paket Home 20 Mbps Rp 350.000/bulan, gratis router ONT. Pasang WiFi di Desa Lusuo, hubungi 0823 2145 1749.">
+    <meta name="keywords" content="S.NET, SNET, snetwifi, snet wifi, snetwifi.com, PT Network Inovation Solutions, Mushawir Odegoa, wifi morotai, internet morotai, pasang wifi morotai, provider internet morotai, ISP morotai, wifi pulau morotai, internet pulau morotai, wifi lusuo, internet lusuo, desa lusuo, snet lusuo, snet morotai, wifi murah morotai, internet unlimited morotai, wifi tanpa fup, internet tanpa fup, wifi rumahan morotai, pasang internet rumah morotai, wifi desa, internet desa 3T, wifi desa 3T, ISP Maluku Utara, provider internet Maluku Utara, wifi Maluku Utara, internet Maluku Utara, wifi Halmahera, internet Halmahera, wifi Ternate, wifi murah, pasang wifi, internet unlimited, paket wifi 20 Mbps, wifi 350 ribu, internet fiber optik Morotai, snet portal, snet manager, aplikasi snet, portal pelanggan snet">
     <meta name="author" content="Mushawir Odegoa - PT Network Inovation Solutions">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="googlebot" content="index, follow">
+
+    <!--
+        GOOGLE SEARCH CONSOLE:
+        Buka https://search.google.com/search-console -> Tambah properti -> Awalan URL "https://snetwifi.com/"
+        -> pilih metode "Tag HTML", lalu salin kode verifikasi ke content di bawah dan hapus tanda komentarnya.
+    -->
+    <!-- <meta name="google-site-verification" content="KODE_VERIFIKASI_ANDA"> -->
+
+    <!-- Lokasi bisnis -->
+    <meta name="geo.region" content="ID-MU">
+    <meta name="geo.placename" content="Desa Lusuo, Pulau Morotai, Maluku Utara">
+    <meta name="language" content="id">
     <meta name="theme-color" content="#f4f7fd">
     <!-- Pasang tema sebelum halaman tampil agar tidak berkedip -->
     <script>
         (function () {
-            var t = localStorage.getItem('snet-theme') || 'light';
+            var t = 'light';
+            try { t = localStorage.getItem('snet-theme') || 'light'; } catch (e) { }
             document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.classList.add('js');
         })();
     </script>
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="S.NET">
     <meta property="og:url" content="https://snetwifi.com/">
-    <meta property="og:title" content="S.NET - Internet Cepat & Stabil untuk Semua">
-    <meta property="og:description" content="Layanan Internet S.NET memberikan koneksi super cepat, stabil, dan tanpa batas untuk rumah dan bisnis Anda.">
-    <meta property="og:image" content="https://snetwifi.com/assets/images/logo-bulat.png">
+    <meta property="og:title" content="S.NET - Pasang WiFi Internet Unlimited di Pulau Morotai">
+    <meta property="og:description" content="Internet & WiFi unlimited tanpa FUP di Pulau Morotai. Paket Home 20 Mbps Rp 350.000/bulan, gratis router ONT.">
+    <meta property="og:image" content="https://snetwifi.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="S.NET - Internet Unlimited Pulau Morotai">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="S.NET - Pasang WiFi Internet Unlimited di Pulau Morotai">
+    <meta name="twitter:description" content="Internet & WiFi unlimited tanpa FUP di Pulau Morotai. Paket Home 20 Mbps Rp 350.000/bulan.">
+    <meta name="twitter:image" content="https://snetwifi.com/assets/images/og-image.jpg">
 
     <link rel="canonical" href="https://snetwifi.com/">
 
     <!-- Semua aset dimuat dari lokal (tanpa CDN) -->
     <link rel="preload" href="assets/images/infra-bg.webp" as="image">
     <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/style.css?v=7">
 
     <link rel="icon" href="assets/images/logo-bulat.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/logo-bulat.png">
+
+    <!-- Data terstruktur untuk Google (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://snetwifi.com/#organization",
+                "name": "PT Network Inovation Solutions",
+                "alternateName": ["S.NET", "SNET", "snetwifi"],
+                "url": "https://snetwifi.com/",
+                "logo": "https://snetwifi.com/assets/images/logo-bulat.png",
+                "email": "admin@snetwifi.com",
+                "telephone": "+6282321451749",
+                "founder": { "@type": "Person", "name": "Mushawir Odegoa", "jobTitle": "Founder & Owner" }
+            },
+            {
+                "@type": "LocalBusiness",
+                "@id": "https://snetwifi.com/#business",
+                "name": "S.NET - Internet & WiFi Pulau Morotai",
+                "description": "Provider internet dan WiFi unlimited tanpa FUP di Pulau Morotai, Maluku Utara.",
+                "url": "https://snetwifi.com/",
+                "image": "https://snetwifi.com/assets/images/og-image.jpg",
+                "logo": "https://snetwifi.com/assets/images/logo-bulat.png",
+                "telephone": "+6282321451749",
+                "email": "admin@snetwifi.com",
+                "priceRange": "Rp 350.000",
+                "currenciesAccepted": "IDR",
+                "parentOrganization": { "@id": "https://snetwifi.com/#organization" },
+                "founder": { "@type": "Person", "name": "Mushawir Odegoa" },
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Desa Lusuo",
+                    "addressLocality": "Pulau Morotai",
+                    "addressRegion": "Maluku Utara",
+                    "addressCountry": "ID"
+                },
+                "areaServed": [
+                    { "@type": "Place", "name": "Desa Lusuo, Pulau Morotai" },
+                    { "@type": "AdministrativeArea", "name": "Kabupaten Pulau Morotai" }
+                ],
+                "makesOffer": {
+                    "@type": "Offer",
+                    "name": "Paket Home 20 Mbps",
+                    "description": "Internet unlimited tanpa FUP 20 Mbps, gratis peminjaman router ONT.",
+                    "price": "350000",
+                    "priceCurrency": "IDR",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://snetwifi.com/#pricing"
+                }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://snetwifi.com/#website",
+                "url": "https://snetwifi.com/",
+                "name": "S.NET",
+                "inLanguage": "id-ID",
+                "publisher": { "@id": "https://snetwifi.com/#organization" }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Berapa harga pasang WiFi S.NET di Pulau Morotai?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Paket Home S.NET 20 Mbps seharga Rp 350.000 per bulan, unlimited tanpa FUP, dengan gratis peminjaman router ONT." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Apakah internet S.NET benar-benar unlimited?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Ya. Internet S.NET 100% unlimited tanpa FUP, sehingga kecepatan tidak diturunkan meskipun dipakai terus." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Di mana saja area jangkauan S.NET?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "S.NET saat ini melayani Desa Lusuo, Pulau Morotai, Maluku Utara. Untuk desa lain, hubungi WhatsApp 0823 2145 1749 untuk cek ketersediaan." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Bagaimana cara berlangganan WiFi S.NET?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Hubungi tim S.NET melalui WhatsApp 0823 2145 1749, pilih paket, lalu teknisi akan datang untuk pemasangan sesuai jadwal." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Paket Home 20 Mbps cocok untuk berapa perangkat?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Paket Home 20 Mbps cocok untuk 5 sampai 7 perangkat, ideal untuk streaming dan media sosial." }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -62,6 +180,7 @@
                 <li><a href="#home" class="active">Beranda</a></li>
                 <li><a href="#features">Keunggulan</a></li>
                 <li><a href="#pricing">Paket</a></li>
+                <li><a href="#area">Area</a></li>
                 <li><a href="#owner">Owner</a></li>
                 <li><a href="#contact">Kontak</a></li>
             </ul>
@@ -87,7 +206,9 @@
             <a href="#home" class="mobile-link"><i class="bi bi-house"></i> Beranda</a>
             <a href="#features" class="mobile-link"><i class="bi bi-stars"></i> Keunggulan</a>
             <a href="#pricing" class="mobile-link"><i class="bi bi-box-seam"></i> Paket</a>
+            <a href="#area" class="mobile-link"><i class="bi bi-map"></i> Area Cover</a>
             <a href="#owner" class="mobile-link"><i class="bi bi-person-badge"></i> Owner</a>
+            <a href="#faq" class="mobile-link"><i class="bi bi-question-circle"></i> FAQ</a>
             <a href="#contact" class="mobile-link"><i class="bi bi-telephone"></i> Kontak</a>
             <a href="https://dash.snetwifi.com/portal" class="mobile-link" target="_blank" rel="noopener"><i class="bi bi-person-circle"></i> Portal Pelanggan</a>
             <a href="https://dash.snetwifi.com/" class="mobile-link accent" target="_blank" rel="noopener"><i class="bi bi-shield-lock"></i> Login Admin</a>
@@ -115,8 +236,9 @@
                     <br>untuk Semua.
                 </h1>
                 <p class="hero-subtitle reveal">
-                    S.NET by <strong>PT Network Inovation Solutions</strong> membawa konektivitas tanpa batas
-                    dari perkotaan hingga ke pelosok daerah. Internet lancar, harga terjangkau.
+                    S.NET by <strong>PT Network Inovation Solutions</strong> menghadirkan internet &amp; WiFi
+                    unlimited di <strong>Pulau Morotai, Maluku Utara</strong>, sampai ke pelosok desa.
+                    Internet lancar, harga terjangkau.
                 </p>
                 <div class="hero-buttons reveal">
                     <a href="#pricing" class="btn btn-primary btn-lg magnetic">
@@ -296,6 +418,52 @@
         </div>
     </section>
 
+    <!-- Area Cover -->
+    <section class="area" id="area">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Area Cover</span>
+                <h2>Jangkauan di <span class="text-gradient">Pulau Morotai</span></h2>
+                <p>Jaringan internet S.NET hadir di Kabupaten Pulau Morotai, Maluku Utara, dan terus diperluas ke desa-desa lainnya.</p>
+            </div>
+
+            <div class="area-grid">
+                <div class="area-map reveal">
+                    <iframe title="Peta Pulau Morotai" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=128.12%2C1.94%2C128.78%2C2.68&amp;layer=mapnik"></iframe>
+                    <div class="map-badge"><span class="live-dot"></span> Pulau Morotai, Maluku Utara</div>
+                </div>
+
+                <div class="area-side reveal">
+                    <!--
+                        DAFTAR AREA COVER
+                        Untuk menambah desa, salin satu blok <li class="area-item"> lalu ganti namanya.
+                        Status: class "on" = Aktif, class "soon" = Segera Hadir.
+                    -->
+                    <ul class="area-list">
+                        <li class="area-item on">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <div>
+                                <strong>Desa Lusuo</strong>
+                                <small>Pulau Morotai, Maluku Utara</small>
+                            </div>
+                            <span class="area-status">Aktif</span>
+                        </li>
+                    </ul>
+
+                    <form class="area-check" id="areaCheck">
+                        <label for="areaInput">Desa Anda belum ada di daftar?</label>
+                        <div class="area-check-row">
+                            <input id="areaInput" type="text" placeholder="Tulis nama desa Anda" autocomplete="off" required>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Cek</button>
+                        </div>
+                        <small>Kami akan cek ketersediaan jaringan di desa Anda lewat WhatsApp.</small>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Owner -->
     <section class="owner" id="owner">
         <div class="container owner-container">
@@ -327,6 +495,39 @@
         </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container faq-container">
+            <div class="section-header reveal">
+                <span class="eyebrow">FAQ</span>
+                <h2>Pertanyaan <span class="text-gradient">Umum</span></h2>
+                <p>Semua yang perlu Anda tahu tentang WiFi S.NET di Pulau Morotai.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item reveal" open>
+                    <summary>Berapa harga pasang WiFi S.NET di Pulau Morotai?<i class="bi bi-plus-lg"></i></summary>
+                    <p>Paket Home S.NET 20 Mbps seharga <strong>Rp 350.000 per bulan</strong>, unlimited tanpa FUP, dengan gratis peminjaman router ONT.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary>Apakah internet S.NET benar-benar unlimited?<i class="bi bi-plus-lg"></i></summary>
+                    <p>Ya. Internet S.NET 100% unlimited tanpa FUP, sehingga kecepatan tidak diturunkan meskipun dipakai terus.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary>Di mana saja area jangkauan S.NET?<i class="bi bi-plus-lg"></i></summary>
+                    <p>S.NET saat ini melayani Desa Lusuo, Pulau Morotai, Maluku Utara. Untuk desa lain, hubungi WhatsApp <a href="https://wa.me/6282321451749" target="_blank" rel="noopener">0823 2145 1749</a> untuk cek ketersediaan.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary>Bagaimana cara berlangganan WiFi S.NET?<i class="bi bi-plus-lg"></i></summary>
+                    <p>Hubungi tim S.NET melalui WhatsApp, pilih paket, lalu teknisi akan datang untuk pemasangan sesuai jadwal.</p>
+                </details>
+                <details class="faq-item reveal">
+                    <summary>Paket Home 20 Mbps cocok untuk berapa perangkat?<i class="bi bi-plus-lg"></i></summary>
+                    <p>Paket Home 20 Mbps cocok untuk 5 sampai 7 perangkat, ideal untuk streaming dan media sosial.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta">
         <div class="container">
@@ -348,7 +549,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="assets/images/logo-transparent.webp" alt="S.NET Logo" class="footer-logo" width="140" height="46" loading="lazy">
-                    <p>S.NET adalah penyedia layanan internet (ISP) dengan jaringan fiber optik berkecepatan tinggi yang stabil dan dapat diandalkan.</p>
+                    <p>S.NET adalah penyedia layanan internet (ISP) dan WiFi unlimited di Pulau Morotai, Maluku Utara, dengan jaringan yang stabil dan dapat diandalkan.</p>
                     <p class="footer-owner">Owner: <strong class="shine-text">MUSHAWIR ODEGOA</strong></p>
                 </div>
                 <div class="footer-links">
@@ -357,7 +558,9 @@
                         <li><a href="#home">Beranda</a></li>
                         <li><a href="#features">Keunggulan</a></li>
                         <li><a href="#pricing">Paket</a></li>
+                        <li><a href="#area">Area Cover</a></li>
                         <li><a href="#owner">Owner</a></li>
+                        <li><a href="#faq">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -388,7 +591,7 @@
     </a>
     <button class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
 
-    <script src="js/app.js?v=6"></script>
+    <script src="js/app.js?v=7"></script>
 </body>
 
 </html>
