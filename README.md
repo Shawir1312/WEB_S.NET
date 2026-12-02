@@ -13,14 +13,19 @@ Landing page resmi untuk **S.NET**, layanan penyedia internet (ISP) yang menawar
 - HTML5
 - CSS3 (Vanilla CSS dengan custom properties/variables)
 - JavaScript (Vanilla JS untuk interaktivitas)
-- [Google Fonts](https://fonts.google.com/) (Outfit & Inter)
-- [Bootstrap Icons](https://icons.getbootstrap.com/)
+- Font Outfit & Inter (disimpan lokal di `assets/fonts/`)
+- Bootstrap Icons (disimpan lokal di `assets/vendor/bootstrap-icons/`)
+
+Semua aset dimuat dari folder lokal, tanpa CDN, sehingga website tetap tampil lengkap walau dibuka offline.
 
 ## Struktur Direktori
 
 ```text
 .
-├── assets/         # Folder untuk gambar dan aset lainnya
+├── assets/
+│   ├── fonts/      # Font lokal (Outfit, Inter)
+│   ├── images/     # Logo & gambar latar
+│   └── vendor/     # Bootstrap Icons lokal
 ├── css/            # Folder untuk stylesheet (style.css)
 ├── js/             # Folder untuk script interaktif (app.js)
 ├── index.html      # Halaman utama (Landing Page)
@@ -30,6 +35,18 @@ Landing page resmi untuk **S.NET**, layanan penyedia internet (ISP) yang menawar
 ## Cara Menjalankan
 
 Proyek ini adalah website statis. Anda cukup membuka file `index.html` di browser web apa pun (seperti Chrome, Firefox, atau Safari) untuk melihatnya, atau letakkan di dalam root direktori web server (seperti Nginx, Apache, dll).
+
+Untuk menjalankan di komputer lokal dengan server sederhana:
+
+```bash
+python3 -m http.server 8000
+```
+
+Lalu buka `http://localhost:8000`.
+
+## Owner
+
+**Mushawir Odegoa** — Founder & Owner S.NET
 
 ## Kontak
 
