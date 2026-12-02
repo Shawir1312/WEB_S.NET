@@ -9,7 +9,14 @@
     <meta name="keywords" content="SNET, S.NET, provider internet, wifi murah, pasang wifi, internet unlimited, ISP Maluku Utara, Ternate, Desa Lusuo Morotai, internet desa 3T, PT Network Inovation Solutions, snet lusuo, snet manager, snet portal, aplikasi snet, snet morotai, wifi morotai, wifi lusuo, Mushawir Odegoa">
     <meta name="author" content="Mushawir Odegoa - PT Network Inovation Solutions">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#060b1a">
+    <meta name="theme-color" content="#f4f7fd">
+    <!-- Pasang tema sebelum halaman tampil agar tidak berkedip -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('snet-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
@@ -23,7 +30,7 @@
     <!-- Semua aset dimuat dari lokal (tanpa CDN) -->
     <link rel="preload" href="assets/images/infra-bg.webp" as="image">
     <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 
     <link rel="icon" href="assets/images/logo-bulat.png" type="image/png">
 </head>
@@ -66,9 +73,15 @@
                     <i class="bi bi-shield-lock"></i> Admin
                 </a>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-tools">
+                <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap/terang" title="Ganti tema">
+                    <i class="bi bi-sun-fill icon-sun"></i>
+                    <i class="bi bi-moon-stars-fill icon-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <a href="#home" class="mobile-link"><i class="bi bi-house"></i> Beranda</a>
@@ -158,24 +171,6 @@
 
         <a href="#stats" class="scroll-down" aria-label="Gulir ke bawah"><span></span></a>
     </section>
-
-    <!-- Marquee -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <span>Internet Cepat</span><i class="bi bi-asterisk"></i>
-            <span>100% Unlimited</span><i class="bi bi-asterisk"></i>
-            <span>Tanpa FUP</span><i class="bi bi-asterisk"></i>
-            <span>WiFi Desa 3T</span><i class="bi bi-asterisk"></i>
-            <span>Pulau Morotai</span><i class="bi bi-asterisk"></i>
-            <span>Owner: Mushawir Odegoa</span><i class="bi bi-asterisk"></i>
-            <span>Internet Cepat</span><i class="bi bi-asterisk"></i>
-            <span>100% Unlimited</span><i class="bi bi-asterisk"></i>
-            <span>Tanpa FUP</span><i class="bi bi-asterisk"></i>
-            <span>WiFi Desa 3T</span><i class="bi bi-asterisk"></i>
-            <span>Pulau Morotai</span><i class="bi bi-asterisk"></i>
-            <span>Owner: Mushawir Odegoa</span><i class="bi bi-asterisk"></i>
-        </div>
-    </div>
 
     <!-- Stats -->
     <section class="stats" id="stats">
@@ -393,7 +388,7 @@
     </a>
     <button class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
 
-    <script src="js/app.js?v=5"></script>
+    <script src="js/app.js?v=6"></script>
 </body>
 
 </html>

@@ -12,6 +12,21 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', () => setTimeout(hidePreloader, 500));
     setTimeout(hidePreloader, 3000); // jaga-jaga bila load lambat
 
+    /* ---------- Tema gelap / terang ---------- */
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const applyTheme = (t) => {
+        root.setAttribute('data-theme', t);
+        themeMeta.setAttribute('content', t === 'dark' ? '#060b1a' : '#f4f7fd');
+    };
+    applyTheme(root.getAttribute('data-theme') || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('snet-theme', next);
+    });
+    const isLight = () => root.getAttribute('data-theme') === 'light';
+
     /* ---------- Tahun di footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -291,7 +306,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const m = nodes[j];
                     const d = Math.hypot(n.x - m.x, n.y - m.y);
                     if (d < LINK) {
-                        ctx.strokeStyle = `rgba(96,165,250,${(1 - d / LINK) * 0.35})`;
+                        ctx.strokeStyle = isLight()
+                            ? `rgba(37,99,235,${(1 - d / LINK) * 0.22})`
+                            : `rgba(96,165,250,${(1 - d / LINK) * 0.35})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(n.x, n.y);
@@ -300,13 +317,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
                 if (md < 180) {
-                    ctx.strokeStyle = `rgba(34,211,238,${(1 - md / 180) * 0.6})`;
+                    ctx.strokeStyle = isLight()
+                        ? `rgba(8,145,178,${(1 - md / 180) * 0.5})`
+                        : `rgba(34,211,238,${(1 - md / 180) * 0.6})`;
                     ctx.beginPath();
                     ctx.moveTo(n.x, n.y);
                     ctx.lineTo(mouse.x, mouse.y);
                     ctx.stroke();
                 }
-                ctx.fillStyle = n.red ? 'rgba(248,113,113,0.95)' : 'rgba(147,197,253,0.95)';
+                ctx.fillStyle = n.red
+                    ? 'rgba(239,68,68,0.85)'
+                    : (isLight() ? 'rgba(37,99,235,0.6)' : 'rgba(147,197,253,0.95)');
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
                 ctx.fill();
