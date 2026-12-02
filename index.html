@@ -6,220 +6,342 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S.NET - Internet Cepat & Stabil</title>
     <meta name="description" content="Layanan Internet S.NET dari PT Network Inovation Solutions memberikan koneksi super cepat, stabil, dan tanpa batas (Unlimited) untuk rumah dan desa Anda.">
-    <meta name="keywords" content="SNET, S.NET, provider internet, wifi murah, pasang wifi, internet unlimited, ISP Maluku Utara, Ternate, Desa Lusuo Morotai, internet desa 3T, PT Network Inovation Solutions, snet lusuo, snet manager, snet portal, aplikasi snet, snet morotai, wifi morotai, wifi lusuo">
-    <meta name="author" content="PT Network Inovation Solutions">
+    <meta name="keywords" content="SNET, S.NET, provider internet, wifi murah, pasang wifi, internet unlimited, ISP Maluku Utara, Ternate, Desa Lusuo Morotai, internet desa 3T, PT Network Inovation Solutions, snet lusuo, snet manager, snet portal, aplikasi snet, snet morotai, wifi morotai, wifi lusuo, Mushawir Odegoa">
+    <meta name="author" content="Mushawir Odegoa - PT Network Inovation Solutions">
     <meta name="robots" content="index, follow">
-    
+    <meta name="theme-color" content="#060b1a">
+
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://snetwifi.com/">
     <meta property="og:title" content="S.NET - Internet Cepat & Stabil untuk Semua">
     <meta property="og:description" content="Layanan Internet S.NET memberikan koneksi super cepat, stabil, dan tanpa batas untuk rumah dan bisnis Anda.">
     <meta property="og:image" content="https://snetwifi.com/assets/images/logo-bulat.png">
-    
-    <!-- Canonical URL -->
+
     <link rel="canonical" href="https://snetwifi.com/">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <!-- Preload Critical Assets -->
-    <link rel="preload" href="css/style.css?v=4" as="style">
-    <link rel="preload" href="assets/images/infra-bg.jpg" as="image">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=4">
-    
-    <!-- Favicon -->
+
+    <!-- Semua aset dimuat dari lokal (tanpa CDN) -->
+    <link rel="preload" href="assets/images/infra-bg.webp" as="image">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css?v=5">
+
     <link rel="icon" href="assets/images/logo-bulat.png" type="image/png">
 </head>
 
 <body>
 
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-rings"><span></span><span></span><span></span></div>
+            <i class="bi bi-wifi preloader-icon"></i>
+            <p>Menghubungkan<span class="dots"></span></p>
+        </div>
+    </div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Cursor glow (desktop) -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">
-                <img src="assets/images/logo.png" alt="S.NET Logo" width="120" height="45">
+            <a href="#home" class="logo" aria-label="S.NET Beranda">
+                <img src="assets/images/logo-transparent.webp" alt="S.NET Logo" width="140" height="46">
             </a>
             <ul class="nav-links">
-                <li><a href="#home">Beranda</a></li>
+                <li><a href="#home" class="active">Beranda</a></li>
                 <li><a href="#features">Keunggulan</a></li>
                 <li><a href="#pricing">Paket</a></li>
+                <li><a href="#owner">Owner</a></li>
                 <li><a href="#contact">Kontak</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="https://dash.snetwifi.com/portal" class="btn btn-outline" target="_blank">
-                    <i class="bi bi-person"></i> Portal Pelanggan
+                <a href="https://dash.snetwifi.com/portal" class="btn btn-ghost" target="_blank" rel="noopener">
+                    <i class="bi bi-person-circle"></i> Portal Pelanggan
                 </a>
-                <a href="https://dash.snetwifi.com/" class="btn btn-primary" target="_blank">
+                <a href="https://dash.snetwifi.com/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
                     <i class="bi bi-shield-lock"></i> Admin
                 </a>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="bi bi-list"></i>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" aria-expanded="false">
+                <span></span><span></span><span></span>
             </button>
         </div>
-        <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobileMenu">
-            <a href="#home" class="mobile-link">Beranda</a>
-            <a href="#features" class="mobile-link">Keunggulan</a>
-            <a href="#pricing" class="mobile-link">Paket</a>
-            <a href="https://dash.snetwifi.com/portal" class="mobile-link" target="_blank">Portal Pelanggan</a>
-            <a href="https://dash.snetwifi.com/" class="mobile-link text-primary" target="_blank">Login Admin</a>
+            <a href="#home" class="mobile-link"><i class="bi bi-house"></i> Beranda</a>
+            <a href="#features" class="mobile-link"><i class="bi bi-stars"></i> Keunggulan</a>
+            <a href="#pricing" class="mobile-link"><i class="bi bi-box-seam"></i> Paket</a>
+            <a href="#owner" class="mobile-link"><i class="bi bi-person-badge"></i> Owner</a>
+            <a href="#contact" class="mobile-link"><i class="bi bi-telephone"></i> Kontak</a>
+            <a href="https://dash.snetwifi.com/portal" class="mobile-link" target="_blank" rel="noopener"><i class="bi bi-person-circle"></i> Portal Pelanggan</a>
+            <a href="https://dash.snetwifi.com/" class="mobile-link accent" target="_blank" rel="noopener"><i class="bi bi-shield-lock"></i> Login Admin</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
-        <div class="hero-bg">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
-            <div class="bg-infrastructure"></div>
-            <div class="bg-text-3t">
-                WIFI DESA 3T
-            </div>
+        <div class="hero-bg" aria-hidden="true">
+            <div class="bg-infrastructure" id="heroParallax"></div>
+            <canvas id="networkCanvas"></canvas>
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="grid-overlay"></div>
         </div>
+
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="badge-hero"><i class="bi bi-wifi"></i> WiFi Sampai ke Pelosok</div>
-                <h1 class="hero-title">Solusi Internet <span class="text-gradient">Cepat & Stabil</span> untuk Semua.
+                <div class="badge-hero reveal">
+                    <span class="live-dot"></span> WiFi Desa 3T &middot; Sampai ke Pelosok
+                </div>
+                <h1 class="hero-title reveal">
+                    Internet
+                    <span class="typing-wrap"><span class="text-gradient" id="typingText">Cepat</span><span class="caret"></span></span>
+                    <br>untuk Semua.
                 </h1>
-                <p class="hero-subtitle">S.NET by <strong>PT Network Inovation Solutions</strong> hadir membawa
-                    konektivitas tanpa batas dari perkotaan hingga ke pelosok-pelosok daerah. Nikmati internet lancar
-                    dengan harga terjangkau.</p>
-                <div class="hero-buttons">
-                    <a href="#pricing" class="btn btn-primary btn-lg">Lihat Paket</a>
-                    <a href="https://wa.me/6282321451749" class="btn btn-glass btn-lg" target="_blank">
+                <p class="hero-subtitle reveal">
+                    S.NET by <strong>PT Network Inovation Solutions</strong> membawa konektivitas tanpa batas
+                    dari perkotaan hingga ke pelosok daerah. Internet lancar, harga terjangkau.
+                </p>
+                <div class="hero-buttons reveal">
+                    <a href="#pricing" class="btn btn-primary btn-lg magnetic">
+                        Lihat Paket <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/6282321451749" class="btn btn-glass btn-lg magnetic" target="_blank" rel="noopener">
                         <i class="bi bi-whatsapp"></i> Hubungi Kami
                     </a>
                 </div>
-            </div>
-            <div class="hero-image">
-                <div class="glass-card mockup-card">
-                    <div class="mockup-header">
-                        <div class="dot red"></div>
-                        <div class="dot yellow"></div>
-                        <div class="dot green"></div>
-                    </div>
-                    <div class="mockup-body text-center">
-                        <div class="mb-3">
-                            <i class="bi bi-wifi text-primary" style="font-size: 3rem;"></i>
-                        </div>
-                        <h3>Paket Unggulan</h3>
-                        <h2 class="text-gradient" style="font-size: 2.5rem; margin: 10px 0;">20 Mbps</h2>
-                        <p style="margin-bottom: 15px;">Rp 350.000 /bulan</p>
-                        <div class="status-bar" style="justify-content: center; background: rgba(59, 130, 246, 0.1);">
-                            <span class="status-icon"><i class="bi bi-check-circle-fill text-primary"></i></span>
-                            <div>
-                                <strong>100% Unlimited</strong>
-                                <p>Tanpa FUP & Batasan</p>
-                            </div>
-                        </div>
+                <div class="hero-owner reveal">
+                    <div class="mini-avatar">MO</div>
+                    <div>
+                        <small>Founder &amp; Owner</small>
+                        <strong class="shine-text">MUSHAWIR ODEGOA</strong>
                     </div>
                 </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="speed-card tilt" id="speedCard">
+                    <div class="speed-card-top">
+                        <span class="pill"><span class="live-dot"></span> Online</span>
+                        <span class="muted">Paket Unggulan</span>
+                    </div>
+                    <div class="gauge">
+                        <svg viewBox="0 0 200 120" class="gauge-svg">
+                            <defs>
+                                <linearGradient id="gaugeGrad" x1="0" x2="1" y1="0" y2="0">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="60%" stop-color="#22d3ee" />
+                                    <stop offset="100%" stop-color="#ef4444" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M20 110 A80 80 0 0 1 180 110" class="gauge-track" />
+                            <path d="M20 110 A80 80 0 0 1 180 110" class="gauge-fill" id="gaugeFill" />
+                        </svg>
+                        <div class="gauge-value">
+                            <span id="speedValue">0</span><small>Mbps</small>
+                        </div>
+                    </div>
+                    <div class="speed-card-price">Rp 350.000<span>/bulan</span></div>
+                    <div class="speed-stats">
+                        <div><i class="bi bi-infinity"></i><span>Unlimited</span></div>
+                        <div><i class="bi bi-lightning-charge"></i><span>Tanpa FUP</span></div>
+                        <div><i class="bi bi-router"></i><span>Free ONT</span></div>
+                    </div>
+                </div>
+                <div class="float-chip chip-1"><i class="bi bi-broadcast-pin"></i> Fiber Optik</div>
+                <div class="float-chip chip-2"><i class="bi bi-shield-check"></i> Stabil 24/7</div>
+            </div>
+        </div>
+
+        <a href="#stats" class="scroll-down" aria-label="Gulir ke bawah"><span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Internet Cepat</span><i class="bi bi-asterisk"></i>
+            <span>100% Unlimited</span><i class="bi bi-asterisk"></i>
+            <span>Tanpa FUP</span><i class="bi bi-asterisk"></i>
+            <span>WiFi Desa 3T</span><i class="bi bi-asterisk"></i>
+            <span>Pulau Morotai</span><i class="bi bi-asterisk"></i>
+            <span>Owner: Mushawir Odegoa</span><i class="bi bi-asterisk"></i>
+            <span>Internet Cepat</span><i class="bi bi-asterisk"></i>
+            <span>100% Unlimited</span><i class="bi bi-asterisk"></i>
+            <span>Tanpa FUP</span><i class="bi bi-asterisk"></i>
+            <span>WiFi Desa 3T</span><i class="bi bi-asterisk"></i>
+            <span>Pulau Morotai</span><i class="bi bi-asterisk"></i>
+            <span>Owner: Mushawir Odegoa</span><i class="bi bi-asterisk"></i>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats" id="stats">
+        <div class="container stats-grid">
+            <div class="stat reveal">
+                <div class="stat-num"><span class="counter" data-target="20">0</span><small>Mbps</small></div>
+                <p>Kecepatan Paket Home</p>
+            </div>
+            <div class="stat reveal">
+                <div class="stat-num"><span class="counter" data-target="100">0</span><small>%</small></div>
+                <p>Unlimited Tanpa Kuota</p>
+            </div>
+            <div class="stat reveal">
+                <div class="stat-num"><span class="counter" data-target="24">0</span><small>/7</small></div>
+                <p>Jaringan Aktif</p>
+            </div>
+            <div class="stat reveal">
+                <div class="stat-num"><span class="counter" data-target="7">0</span><small>Device</small></div>
+                <p>Perangkat Sekaligus</p>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
+    <!-- Features -->
     <section class="features" id="features">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Kenapa Memilih <span class="text-primary">S.NET</span>?</h2>
-                <p>Kami berkomitmen memberikan pelayanan dan kualitas jaringan internet terbaik untuk setiap pelanggan.
-                </p>
+            <div class="section-header reveal">
+                <span class="eyebrow">Keunggulan</span>
+                <h2>Kenapa Memilih <span class="text-gradient">S.NET</span>?</h2>
+                <p>Kami berkomitmen memberikan pelayanan dan kualitas jaringan internet terbaik untuk setiap pelanggan.</p>
             </div>
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon bg-blue-light">
-                        <i class="bi bi-rocket-takeoff text-blue"></i>
-                    </div>
+                <div class="feature-card glow-card reveal">
+                    <div class="feature-icon"><i class="bi bi-rocket-takeoff"></i></div>
                     <h3>Koneksi Super Cepat</h3>
-                    <p>Rasakan kecepatan stabil yang memadai untuk streaming 4K, gaming online, dan bekerja dari rumah.
-                    </p>
+                    <p>Kecepatan stabil untuk streaming 4K, gaming online, dan bekerja dari rumah.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon bg-red-light">
-                        <i class="bi bi-infinity text-red"></i>
-                    </div>
+                <div class="feature-card glow-card reveal">
+                    <div class="feature-icon red"><i class="bi bi-infinity"></i></div>
                     <h3>True Unlimited</h3>
-                    <p>Internet tanpa batas kuota (FUP). Gunakan sepuasnya kapanpun tanpa takut kecepatan diturunkan.
-                    </p>
+                    <p>Tanpa batas kuota (FUP). Pakai sepuasnya kapan pun tanpa takut kecepatan diturunkan.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon bg-blue-light">
-                        <i class="bi bi-headset text-blue"></i>
-                    </div>
+                <div class="feature-card glow-card reveal">
+                    <div class="feature-icon"><i class="bi bi-headset"></i></div>
                     <h3>Dukungan Teknis</h3>
-                    <p>Tim teknisi handal kami siap membantu Anda menyelesaikan kendala jaringan dengan respons cepat.
-                    </p>
+                    <p>Tim teknisi handal siap membantu menyelesaikan kendala jaringan dengan respons cepat.</p>
+                </div>
+                <div class="feature-card glow-card reveal">
+                    <div class="feature-icon red"><i class="bi bi-geo-alt"></i></div>
+                    <h3>Sampai ke Pelosok</h3>
+                    <p>Jaringan kami menjangkau desa-desa 3T agar semua orang bisa terhubung.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
+    <!-- Steps -->
+    <section class="steps">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Cara Pasang</span>
+                <h2>3 Langkah <span class="text-gradient">Mudah</span></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <i class="bi bi-chat-dots"></i>
+                    <h3>Hubungi Kami</h3>
+                    <p>Chat tim S.NET lewat WhatsApp dan pilih paket.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">02</div>
+                    <i class="bi bi-tools"></i>
+                    <h3>Pemasangan</h3>
+                    <p>Teknisi datang ke rumah Anda sesuai jadwal.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">03</div>
+                    <i class="bi bi-wifi"></i>
+                    <h3>Langsung Online</h3>
+                    <p>Nikmati internet cepat tanpa batas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
     <section class="pricing" id="pricing">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Pilih <span class="text-red">Paket</span> Anda</h2>
+            <div class="section-header reveal">
+                <span class="eyebrow">Paket</span>
+                <h2>Pilih <span class="text-gradient-red">Paket</span> Anda</h2>
                 <p>Paket internet cepat, stabil, dan transparan.</p>
             </div>
-
             <div class="pricing-grid">
-                <!-- Paket 1 -->
-                <div class="price-card popular">
-                    <div class="popular-badge">Terlaris</div>
-                    <div class="card-header">
+                <div class="price-card reveal tilt">
+                    <div class="price-card-inner">
+                        <div class="popular-badge"><i class="bi bi-fire"></i> Terlaris</div>
                         <h3>PAKET HOME</h3>
                         <div class="speed">
                             <span class="speed-value">20</span>
                             <span class="speed-unit">Mbps</span>
                         </div>
-                    </div>
-                    <div class="card-price">
-                        <span class="currency">Rp</span>
-                        <span class="amount">350.000</span>
-                        <span class="period">/bulan</span>
-                    </div>
-                    <div class="card-features">
-                        <ul>
-                            <li><i class="bi bi-check2 text-primary"></i> Kecepatan hingga 20 Mbps</li>
-                            <li><i class="bi bi-check2 text-primary"></i> 100% Unlimited Tanpa FUP</li>
-                            <li><i class="bi bi-check2 text-primary"></i> Gratis Peminjaman Router ONT</li>
-                            <li><i class="bi bi-check2 text-primary"></i> Cocok untuk 5-7 Perangkat</li>
-                            <li><i class="bi bi-check2 text-primary"></i> Ideal untuk Streaming & Sosmed</li>
+                        <div class="card-price">
+                            <span class="currency">Rp</span>
+                            <span class="amount">350.000</span>
+                            <span class="period">/bulan</span>
+                        </div>
+                        <ul class="card-features">
+                            <li><i class="bi bi-check-circle-fill"></i> Kecepatan hingga 20 Mbps</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 100% Unlimited Tanpa FUP</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Gratis Peminjaman Router ONT</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cocok untuk 5-7 Perangkat</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Ideal untuk Streaming & Sosmed</li>
                         </ul>
-                    </div>
-                    <div class="card-action">
                         <a href="https://wa.me/6282321451749?text=Halo%20S.NET,%20saya%20tertarik%20berlangganan%20PAKET%20HOME%2020Mbps"
-                            class="btn btn-primary btn-full" target="_blank">
-                            Berlangganan Sekarang
+                            class="btn btn-primary btn-full btn-lg" target="_blank" rel="noopener">
+                            Berlangganan Sekarang <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container cta-container">
-            <div class="cta-content">
-                <h2>Siap beralih ke internet yang lebih baik?</h2>
-                <p>Hubungi tim kami sekarang juga dan dapatkan jadwal pemasangan secepatnya.</p>
+    <!-- Owner -->
+    <section class="owner" id="owner">
+        <div class="container owner-container">
+            <div class="owner-visual reveal">
+                <div class="owner-orbit">
+                    <div class="orbit-ring ring-1"><span class="orbit-dot"></span></div>
+                    <div class="orbit-ring ring-2"><span class="orbit-dot red"></span></div>
+                    <div class="owner-avatar">
+                        <span>MO</span>
+                    </div>
+                    <div class="orbit-icon oi-1"><i class="bi bi-wifi"></i></div>
+                    <div class="orbit-icon oi-2"><i class="bi bi-broadcast"></i></div>
+                    <div class="orbit-icon oi-3"><i class="bi bi-router"></i></div>
+                </div>
             </div>
-            <div class="cta-action">
-                <a href="https://wa.me/6282321451749" class="btn btn-light btn-lg" target="_blank">
-                    <i class="bi bi-whatsapp text-primary"></i> Chat via WhatsApp
+            <div class="owner-content reveal">
+                <span class="eyebrow">Founder &amp; Owner</span>
+                <h2 class="owner-name" id="ownerName" data-text="MUSHAWIR ODEGOA">MUSHAWIR ODEGOA</h2>
+                <p class="owner-role">Pemilik S.NET &middot; PT Network Inovation Solutions</p>
+                <blockquote class="owner-quote">
+                    <i class="bi bi-quote"></i>
+                    Internet bukan lagi kemewahan. Kami ingin setiap rumah, sampai ke pelosok desa,
+                    bisa terhubung dengan koneksi yang cepat, stabil, dan terjangkau.
+                </blockquote>
+                <a href="https://wa.me/6282321451749" class="btn btn-glass" target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp"></i> Hubungi Owner
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box reveal">
+                <div class="cta-content">
+                    <h2>Siap beralih ke internet yang lebih baik?</h2>
+                    <p>Hubungi tim kami sekarang dan dapatkan jadwal pemasangan secepatnya.</p>
+                </div>
+                <a href="https://wa.me/6282321451749" class="btn btn-light btn-lg magnetic" target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp"></i> Chat via WhatsApp
                 </a>
             </div>
         </div>
@@ -230,14 +352,9 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <img src="assets/images/logo.png" alt="S.NET Logo" class="footer-logo" width="120" height="45">
-                    <p>S.NET adalah penyedia layanan internet (ISP) terpercaya dengan jaringan infrastruktur fiber optik
-                        berkecepatan tinggi yang stabil dan dapat diandalkan.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="bi bi-facebook"></i></a>
-                        <a href="#"><i class="bi bi-instagram"></i></a>
-                        <a href="#"><i class="bi bi-youtube"></i></a>
-                    </div>
+                    <img src="assets/images/logo-transparent.webp" alt="S.NET Logo" class="footer-logo" width="140" height="46" loading="lazy">
+                    <p>S.NET adalah penyedia layanan internet (ISP) dengan jaringan fiber optik berkecepatan tinggi yang stabil dan dapat diandalkan.</p>
+                    <p class="footer-owner">Owner: <strong class="shine-text">MUSHAWIR ODEGOA</strong></p>
                 </div>
                 <div class="footer-links">
                     <h3>Navigasi</h3>
@@ -245,33 +362,38 @@
                         <li><a href="#home">Beranda</a></li>
                         <li><a href="#features">Keunggulan</a></li>
                         <li><a href="#pricing">Paket</a></li>
+                        <li><a href="#owner">Owner</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
                     <h3>Layanan</h3>
                     <ul>
-                        <li><a href="https://dash.snetwifi.com/portal" target="_blank">Portal Pelanggan</a></li>
-                        <li><a href="https://dash.snetwifi.com/" target="_blank">Panel Admin</a></li>
-                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="https://dash.snetwifi.com/portal" target="_blank" rel="noopener">Portal Pelanggan</a></li>
+                        <li><a href="https://dash.snetwifi.com/" target="_blank" rel="noopener">Panel Admin</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
                     <h3>Kontak Kami</h3>
                     <ul>
                         <li><i class="bi bi-geo-alt"></i> Desa Lusuo, Pulau Morotai, Maluku Utara</li>
-                        <li><i class="bi bi-telephone"></i> +62 823 2145 1749</li>
-                        <li><i class="bi bi-envelope"></i> admin@snetwifi.com</li>
+                        <li><a href="https://wa.me/6282321451749" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> +62 823 2145 1749</a></li>
+                        <li><a href="mailto:admin@snetwifi.com"><i class="bi bi-envelope"></i> admin@snetwifi.com</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 PT Network Inovation Solutions. Hak Cipta Dilindungi.</p>
+                <p>&copy; <span id="year">2026</span> PT Network Inovation Solutions &middot; Owner: Mushawir Odegoa. Hak Cipta Dilindungi.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Custom JS -->
-    <script src="js/app.js"></script>
+    <!-- Floating buttons -->
+    <a href="https://wa.me/6282321451749" class="float-wa" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+    <button class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="js/app.js?v=5"></script>
 </body>
 
 </html>
