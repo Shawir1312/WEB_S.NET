@@ -36,6 +36,42 @@ document.addEventListener('DOMContentLoaded', () => {
         window.open(`https://wa.me/6282321451749?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
 
+    /* ---------- Penghitung pengunjung ---------- */
+    (() => {
+        const bar = document.getElementById('visitorBar');
+        if (!bar || location.protocol === 'file:') return;
+        const fmt = (n) => n.toLocaleString('id-ID');
+        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jayapura' });
+        let counted = false;
+        try { counted = localStorage.getItem('snet-visit') === today; } catch (e) { }
+
+        fetch('api/visitors.php', { method: counted ? 'GET' : 'POST', cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((d) => {
+                if (typeof d.total !== 'number') return;
+                try { localStorage.setItem('snet-visit', today); } catch (e) { }
+                bar.hidden = false;
+                const run = (id, val) => {
+                    const el = document.getElementById(id);
+                    const start = performance.now();
+                    const step = (now) => {
+                        const p = Math.min((now - start) / 1400, 1);
+                        el.textContent = fmt(Math.round((1 - Math.pow(1 - p, 3)) * val));
+                        if (p < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                };
+                const obs = new IntersectionObserver(([e]) => {
+                    if (!e.isIntersecting) return;
+                    run('visitToday', d.today);
+                    run('visitTotal', d.total);
+                    obs.disconnect();
+                });
+                obs.observe(bar);
+            })
+            .catch(() => { /* PHP belum aktif: bar tetap tersembunyi */ });
+    })();
+
     /* ---------- Tahun di footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
 

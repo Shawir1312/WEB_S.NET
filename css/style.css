@@ -3011,3 +3011,94 @@ footer h3 {
         linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
     background-size: 32px 32px;
 }
+
+/* =========================================================================
+   PENGHITUNG PENGUNJUNG
+   ========================================================================= */
+.visitor-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto 30px;
+}
+
+.visitor-bar[hidden] {
+    display: none;
+}
+
+.visitor-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.visitor-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #22d3ee);
+}
+
+.visitor-icon.red {
+    background: linear-gradient(135deg, #e31837, #f87171);
+}
+
+.visitor-icon::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid var(--bg);
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.visitor-item small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.visitor-item strong {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--heading);
+}
+
+[data-theme="light"] .visitor-item {
+    background: #fff;
+    box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 640px) {
+    .visitor-bar {
+        gap: 10px;
+    }
+
+    .visitor-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .visitor-item strong {
+        font-size: 1.4rem;
+    }
+}

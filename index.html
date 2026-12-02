@@ -54,7 +54,7 @@
     <!-- Semua aset dimuat dari lokal (tanpa CDN) -->
     <link rel="preload" href="assets/images/infra-bg.webp" as="image">
     <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/style.css?v=8">
 
     <link rel="icon" href="assets/images/logo-bulat.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/images/logo-bulat.png">
@@ -185,10 +185,10 @@
                 <li><a href="#contact">Kontak</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="https://dash.snetwifi.com/portal" class="btn btn-ghost" target="_blank" rel="noopener">
+                <a href="https://dash.snetwifi.com/portal" class="btn btn-ghost" target="_blank" rel="noopener nofollow">
                     <i class="bi bi-person-circle"></i> Portal Pelanggan
                 </a>
-                <a href="https://dash.snetwifi.com/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+                <a href="https://dash.snetwifi.com/" class="btn btn-primary btn-sm" target="_blank" rel="noopener nofollow">
                     <i class="bi bi-shield-lock"></i> Admin
                 </a>
             </div>
@@ -210,8 +210,8 @@
             <a href="#owner" class="mobile-link"><i class="bi bi-person-badge"></i> Owner</a>
             <a href="#faq" class="mobile-link"><i class="bi bi-question-circle"></i> FAQ</a>
             <a href="#contact" class="mobile-link"><i class="bi bi-telephone"></i> Kontak</a>
-            <a href="https://dash.snetwifi.com/portal" class="mobile-link" target="_blank" rel="noopener"><i class="bi bi-person-circle"></i> Portal Pelanggan</a>
-            <a href="https://dash.snetwifi.com/" class="mobile-link accent" target="_blank" rel="noopener"><i class="bi bi-shield-lock"></i> Login Admin</a>
+            <a href="https://dash.snetwifi.com/portal" class="mobile-link" target="_blank" rel="noopener nofollow"><i class="bi bi-person-circle"></i> Portal Pelanggan</a>
+            <a href="https://dash.snetwifi.com/" class="mobile-link accent" target="_blank" rel="noopener nofollow"><i class="bi bi-shield-lock"></i> Login Admin</a>
         </div>
     </nav>
 
@@ -566,8 +566,8 @@
                 <div class="footer-links">
                     <h3>Layanan</h3>
                     <ul>
-                        <li><a href="https://dash.snetwifi.com/portal" target="_blank" rel="noopener">Portal Pelanggan</a></li>
-                        <li><a href="https://dash.snetwifi.com/" target="_blank" rel="noopener">Panel Admin</a></li>
+                        <li><a href="https://dash.snetwifi.com/portal" target="_blank" rel="noopener nofollow">Portal Pelanggan</a></li>
+                        <li><a href="https://dash.snetwifi.com/" target="_blank" rel="noopener nofollow">Panel Admin</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
@@ -579,6 +579,24 @@
                     </ul>
                 </div>
             </div>
+            <!-- Penghitung pengunjung (butuh PHP aktif di server, lihat api/visitors.php) -->
+            <div class="visitor-bar" id="visitorBar" hidden>
+                <div class="visitor-item">
+                    <span class="visitor-icon"><i class="bi bi-eye-fill"></i></span>
+                    <div>
+                        <small>Pengunjung Hari Ini</small>
+                        <strong id="visitToday">0</strong>
+                    </div>
+                </div>
+                <div class="visitor-item">
+                    <span class="visitor-icon red"><i class="bi bi-people-fill"></i></span>
+                    <div>
+                        <small>Total Pengunjung</small>
+                        <strong id="visitTotal">0</strong>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-bottom">
                 <p>&copy; <span id="year">2026</span> PT Network Inovation Solutions &middot; Owner: Mushawir Odegoa. Hak Cipta Dilindungi.</p>
             </div>
@@ -591,7 +609,7 @@
     </a>
     <button class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
 
-    <script src="js/app.js?v=7"></script>
+    <script src="js/app.js?v=8"></script>
 </body>
 
 </html>
